@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:learn_bloc/screens/home/home_screen.dart';
 import 'package:learn_bloc/screens/sign_in/bloc/sign_in_bloc.dart';
 import 'package:learn_bloc/screens/sign_in/bloc/sign_in_event.dart';
 import 'package:learn_bloc/screens/sign_in/bloc/sign_in_state.dart';
@@ -9,7 +10,7 @@ class SignInScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _formKey = GlobalKey<FormState>();
+    // final _formKey = GlobalKey<FormState>();
     final _emailController = TextEditingController();
     final _passwordController = TextEditingController();
 
@@ -82,7 +83,16 @@ class SignInScreen extends StatelessWidget {
                 },
               ),
               const SizedBox(height: 15),
-              BlocBuilder<SignInBloc, SignInState>(
+              BlocConsumer<SignInBloc, SignInState>(
+                listener: (context, state) {
+                  if (state.isSuccess) {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (context) => HomeScreen(),
+                      ),
+                    );
+                  }
+                },
                 builder: (context, state) {
                   return ElevatedButton(
                     style: ElevatedButton.styleFrom(

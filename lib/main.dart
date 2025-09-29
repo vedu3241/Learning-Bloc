@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:learn_bloc/screens/home/api/home_api.dart';
+import 'package:learn_bloc/screens/home/home_screen.dart';
 import 'package:learn_bloc/screens/sign_in/bloc/sign_in_bloc.dart';
 import 'package:learn_bloc/screens/sign_in/sign_in_screen.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // HomeApi homeApi = HomeApi();
+  // homeApi.fetchToDo();
   runApp(const MyApp());
 }
 
@@ -21,7 +26,7 @@ class MyApp extends StatelessWidget {
       ),
       home: BlocProvider(
         create: (context) => SignInBloc(),
-        child: SignInScreen(),
+        child: HomeScreen(),
       ),
     );
   }

@@ -5,6 +5,10 @@ import 'package:learn_bloc/screens/sign_in/bloc/sign_in_state.dart';
 
 class SignInBloc extends Bloc<SignInEvent, SignInState> {
   SignInBloc() : super(SignInState()) {
+    // on<SignInEvent>((event, emit) {
+    //   // TODO: implement event handler
+    // });
+
     on<SignInEmailTextChangedEvent>(
       (event, emit) {
         final isValid = EmailValidator.validate(event.email);
@@ -28,13 +32,14 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
     );
 
     on<SignInSubmittedEvent>(
-      (event, emit) {
+      (event, emit) async {
         if (state.isFormValid) {
           emit(state.copyWith(isSubmitting: true));
-          // Simulate API call delay
-          Future.delayed(const Duration(seconds: 2), () {
-            emit(state.copyWith(isSubmitting: false));
-          });
+
+          //Delay
+          await Future.delayed(const Duration(seconds: 2));
+
+          emit(state.copyWith(isSubmitting: false, isSuccess: true));
         }
       },
     );

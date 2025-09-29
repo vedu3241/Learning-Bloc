@@ -7,6 +7,7 @@ class SignInState extends Equatable {
   final bool isPasswordValid;
   final bool isFormValid;
   final bool isSubmitting;
+  final bool isSuccess;
 
   const SignInState({
     this.email = '',
@@ -15,6 +16,7 @@ class SignInState extends Equatable {
     this.isPasswordValid = true,
     this.isFormValid = false,
     this.isSubmitting = false,
+    this.isSuccess = false,
   });
 
   SignInState copyWith({
@@ -24,6 +26,7 @@ class SignInState extends Equatable {
     bool? isPasswordValid,
     bool? isFormValid,
     bool? isSubmitting,
+    bool? isSuccess,
   }) {
     return SignInState(
       email: email ?? this.email,
@@ -32,6 +35,7 @@ class SignInState extends Equatable {
       isPasswordValid: isPasswordValid ?? this.isPasswordValid,
       isFormValid: isFormValid ?? this.isFormValid,
       isSubmitting: isSubmitting ?? this.isSubmitting,
+      isSuccess: isSuccess ?? this.isSuccess,
     );
   }
 
@@ -42,6 +46,7 @@ class SignInState extends Equatable {
         isEmailValid,
         isPasswordValid,
         isFormValid,
-        isSubmitting
+        isSubmitting,
+        isSuccess
       ];
 }
